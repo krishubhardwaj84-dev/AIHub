@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free AI Tools Hub | Free AI Tools Directory</title>
+  <meta name="description" content="Discover the best free AI tools in one place. Browse trusted AI writing, image, video, audio, coding, marketing, and business tools." />
+  <style>
+    :root {
+      --primary: #2563eb;
+      --dark: #0f172a;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(1150px, 92%);
+      margin: 0 auto;
+      padding: 0 0 80px;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 4%;
+    }
+
+    .logo {
+      font-weight: 700;
+      color: var(--dark);
+      font-size: 1.2rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-weight: 600;
+      color: var(--muted);
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a.active,
+    .nav-links a:hover {
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      width: 24px;
+      height: 2px;
+      background: var(--dark);
+    }
+
+    main {
+      padding-top: 100px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 80px 0 40px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3vw, 3rem);
+      color: var(--dark);
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 680px;
+    }
+
+    .category-section {
+      margin-top: 56px;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 20px;
+      gap: 20px;
+    }
+
+    .section-title h2 {
+      font-size: 1.6rem;
+      color: var(--dark);
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .tool-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 30px rgba(15, 23, 42, 0.12);
+    }
+
+    .tool-card h3 {
+      font-size: 1.05rem;
+      color: var(--dark);
+    }
+
+    .tool-card p {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .tool-card span {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .nav-links {
+        position: absolute;
+        top: 64px;
+        right: 4%;
+        background: #fff;
+        border-radius: 12px;
+        padding: 16px;
+        flex-direction: column;
+        gap: 12px;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        display: none;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <nav class="nav-inner">
+      <a class="logo" href="index.html">Free AI Tools Hub</a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html" class="active">Home</a>
+        <a href="tools.html">AI Tools</a>
+        <a href="blog.html">Blog</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container fade-in">
+      <h1>Free AI Tools Directory – Best AI Tools in One Place</h1>
+      <p>
+        Free AI Tools Hub is your trusted, human-curated directory for finding the most reliable AI tools for writing,
+        design, video, audio, coding, marketing, and business operations. Explore popular platforms, compare categories,
+        and discover tools that save time while keeping quality high.
+      </p>
+    </section>
+
+    <section class="container" id="categories"></section>
+  </main>
+
+  <script>
+    const tools = [
+      { name: "ChatGPT", description: "Conversational AI for content, research, and brainstorming.", category: "AI Writing Tools", link: "https://chat.openai.com" },
+      { name: "Jasper", description: "AI copywriting assistant for blogs, ads, and campaigns.", category: "AI Writing Tools", link: "https://www.jasper.ai" },
+      { name: "Grammarly", description: "Writing enhancement with grammar, tone, and clarity suggestions.", category: "AI Writing Tools", link: "https://www.grammarly.com" },
+      { name: "Copy.ai", description: "Marketing-focused AI copy generator for teams.", category: "AI Writing Tools", link: "https://www.copy.ai" },
+      { name: "Midjourney", description: "Text-to-image generation with cinematic styles.", category: "AI Image Tools", link: "https://www.midjourney.com" },
+      { name: "DALL·E", description: "Create unique images and illustrations from text prompts.", category: "AI Image Tools", link: "https://openai.com/dall-e" },
+      { name: "Canva Magic Design", description: "Design-ready AI visuals with templates and automation.", category: "AI Image Tools", link: "https://www.canva.com" },
+      { name: "Adobe Firefly", description: "Generative AI for images, text effects, and artwork.", category: "AI Image Tools", link: "https://www.adobe.com/sensei/generative-ai/firefly.html" },
+      { name: "Runway", description: "AI video editing, text-to-video, and production tools.", category: "AI Video Tools", link: "https://runwayml.com" },
+      { name: "Pika", description: "Text-to-video creation with fast cinematic results.", category: "AI Video Tools", link: "https://pika.art" },
+      { name: "Synthesia", description: "Create professional AI avatar videos in minutes.", category: "AI Video Tools", link: "https://www.synthesia.io" },
+      { name: "Descript", description: "Edit video and audio with AI-powered text editing.", category: "AI Video Tools", link: "https://www.descript.com" },
+      { name: "ElevenLabs", description: "Natural-sounding AI voices for narration and media.", category: "AI Audio Tools", link: "https://elevenlabs.io" },
+      { name: "Murf", description: "AI voice generator for presentations and explainers.", category: "AI Audio Tools", link: "https://murf.ai" },
+      { name: "Auphonic", description: "Audio cleanup, leveling, and podcast automation.", category: "AI Audio Tools", link: "https://www.auphonic.com" },
+      { name: "Speechify", description: "Text-to-speech reader for articles and docs.", category: "AI Audio Tools", link: "https://speechify.com" },
+      { name: "GitHub Copilot", description: "AI pair programmer for code completion and suggestions.", category: "AI Coding Tools", link: "https://github.com/features/copilot" },
+      { name: "Replit Ghostwriter", description: "Coding assistant inside the Replit development stack.", category: "AI Coding Tools", link: "https://replit.com/site/ghostwriter" },
+      { name: "Tabnine", description: "AI code completion with team-aware privacy controls.", category: "AI Coding Tools", link: "https://www.tabnine.com" },
+      { name: "Sourcegraph Cody", description: "Understand, search, and refactor code with AI.", category: "AI Coding Tools", link: "https://sourcegraph.com/cody" },
+      { name: "HubSpot AI", description: "Marketing automation with AI content and analytics.", category: "AI Marketing Tools", link: "https://www.hubspot.com" },
+      { name: "Surfer SEO", description: "AI-powered SEO content editor and planner.", category: "AI Marketing Tools", link: "https://surferseo.com" },
+      { name: "AdCreative.ai", description: "Generate conversion-focused ad creatives with AI.", category: "AI Marketing Tools", link: "https://www.adcreative.ai" },
+      { name: "Mailchimp AI", description: "Optimize email marketing with AI insights.", category: "AI Marketing Tools", link: "https://mailchimp.com" },
+      { name: "Notion AI", description: "AI workspace for summaries, notes, and workflows.", category: "AI Business Tools", link: "https://www.notion.so" },
+      { name: "Otter.ai", description: "Meeting transcripts and action items with AI.", category: "AI Business Tools", link: "https://otter.ai" },
+      { name: "Tome", description: "AI storytelling and presentation builder for teams.", category: "AI Business Tools", link: "https://tome.app" },
+      { name: "Zapier AI", description: "Automate workflows with natural language prompts.", category: "AI Business Tools", link: "https://zapier.com" }
+    ];
+
+    const categories = [
+      "AI Writing Tools",
+      "AI Image Tools",
+      "AI Video Tools",
+      "AI Audio Tools",
+      "AI Coding Tools",
+      "AI Marketing Tools",
+      "AI Business Tools"
+    ];
+
+    const categoriesContainer = document.getElementById("categories");
+
+    categories.forEach((category) => {
+      const section = document.createElement("section");
+      section.className = "category-section fade-in";
+
+      const header = document.createElement("div");
+      header.className = "section-title";
+      header.innerHTML = `<h2>${category}</h2>`;
+      section.appendChild(header);
+
+      const grid = document.createElement("div");
+      grid.className = "tools-grid";
+
+      tools
+        .filter((tool) => tool.category === category)
+        .slice(0, 4)
+        .forEach((tool) => {
+          const card = document.createElement("article");
+          card.className = "tool-card";
+          card.innerHTML = `
+            <span>${tool.category}</span>
+            <h3>${tool.name}</h3>
+            <p>${tool.description}</p>
+          `;
+          grid.appendChild(card);
+        });
+
+      section.appendChild(grid);
+
+      const exploreButton = document.createElement("a");
+      exploreButton.className = "btn";
+      exploreButton.href = `tools.html?category=${encodeURIComponent(category)}`;
+      exploreButton.textContent = "Explore More";
+      exploreButton.style.marginTop = "16px";
+      exploreButton.style.display = "inline-block";
+      section.appendChild(exploreButton);
+
+      categoriesContainer.appendChild(section);
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    document.querySelectorAll(".fade-in").forEach((section) => observer.observe(section));
+
+    const hamburger = document.getElementById("hamburger");
+    const navLinks = document.getElementById("navLinks");
+
+    hamburger.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      hamburger.setAttribute("aria-expanded", isOpen);
+    });
+  </script>
+</body>
+</html>
