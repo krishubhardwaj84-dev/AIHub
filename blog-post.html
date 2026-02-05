@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to Build an AI Tool Stack for Small Teams | Free AI Tools Hub</title>
+  <meta name="description" content="A practical guide to creating a balanced AI tool stack for small teams, covering writing, design, automation, and governance." />
+  <style>
+    :root {
+      --primary: #2563eb;
+      --dark: #0f172a;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(980px, 90%);
+      margin: 0 auto;
+      padding: 0 0 80px;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 4%;
+    }
+
+    .logo {
+      font-weight: 700;
+      color: var(--dark);
+      font-size: 1.2rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-weight: 600;
+      color: var(--muted);
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a.active,
+    .nav-links a:hover {
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    .hamburger span {
+      width: 24px;
+      height: 2px;
+      background: var(--dark);
+    }
+
+    main {
+      padding-top: 110px;
+    }
+
+    .meta {
+      color: var(--muted);
+      margin: 10px 0 24px;
+    }
+
+    .featured-image {
+      border-radius: var(--radius);
+      background: linear-gradient(120deg, #dbeafe, #f8fafc);
+      height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 28px;
+      border: 1px solid var(--border);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 3vw, 2.8rem);
+      color: var(--dark);
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      color: var(--dark);
+      margin: 28px 0 12px;
+      font-size: 1.6rem;
+    }
+
+    h3 {
+      color: var(--dark);
+      margin: 22px 0 10px;
+    }
+
+    p {
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+
+    ul {
+      margin: 0 0 16px 18px;
+      color: var(--text);
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 30px;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .nav-links {
+        position: absolute;
+        top: 64px;
+        right: 4%;
+        background: #fff;
+        border-radius: 12px;
+        padding: 16px;
+        flex-direction: column;
+        gap: 12px;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        display: none;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <nav class="nav-inner">
+      <a class="logo" href="index.html">Free AI Tools Hub</a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="tools.html">AI Tools</a>
+        <a href="blog.html" class="active">Blog</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="container fade-in">
+    <article>
+      <h1>How to Build an AI Tool Stack for Small Teams</h1>
+      <p class="meta">By Free AI Tools Hub Editorial Team · March 12, 2024</p>
+
+      <div class="featured-image">Featured Image Placeholder</div>
+
+      <p>
+        Small teams move fast, but managing multiple AI tools can quickly become chaotic. The goal is to create a focused
+        stack that improves productivity without adding unnecessary complexity. Use this guide to evaluate tools and build
+        a reliable, scalable workflow.
+      </p>
+
+      <h2>1. Start with core productivity wins</h2>
+      <p>
+        Begin with tools that immediately support daily operations: writing, summarization, and meeting notes. Choose tools
+        that integrate with your existing workflows and deliver instant ROI, such as faster content drafts and clearer
+        communication.
+      </p>
+
+      <h3>Recommended baseline capabilities</h3>
+      <ul>
+        <li>AI writing assistant for blog posts, outreach, and documentation.</li>
+        <li>Meeting transcription and summarization for rapid alignment.</li>
+        <li>Lightweight image generation or design automation.</li>
+      </ul>
+
+      <h2>2. Layer in creative and marketing support</h2>
+      <p>
+        Once your foundations are solid, add AI tools for design, video, and campaign optimization. These platforms help
+        you move faster in production, while maintaining on-brand messaging and visuals.
+      </p>
+
+      <h2>3. Set governance early</h2>
+      <p>
+        Define who can access which tools, what data is allowed, and how outputs are reviewed. Lightweight governance keeps
+        teams aligned and builds trust with stakeholders.
+      </p>
+
+      <h2>4. Build a review loop</h2>
+      <p>
+        AI outputs should be reviewed by humans. Set checkpoints for factual accuracy, brand tone, and compliance. This
+        ensures AI-generated work remains credible and helpful.
+      </p>
+
+      <h2>5. Track impact and optimize</h2>
+      <p>
+        Monitor how the tools improve key metrics such as content velocity, response times, and campaign conversion. Use
+        these insights to refine your stack and upgrade only when necessary.
+      </p>
+
+      <p>
+        Ready to assemble your stack? Visit the <a href="tools.html">AI Tools directory</a> to compare categories and
+        discover tools that fit your team.
+      </p>
+
+      <a class="back-link" href="blog.html">← Back to Blog</a>
+    </article>
+  </main>
+
+  <script>
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    document.querySelectorAll(".fade-in").forEach((section) => observer.observe(section));
+
+    const hamburger = document.getElementById("hamburger");
+    const navLinks = document.getElementById("navLinks");
+
+    hamburger.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      hamburger.setAttribute("aria-expanded", isOpen);
+    });
+  </script>
+</body>
+</html>

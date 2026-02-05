@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI & Technology Blogs | Free AI Tools Hub</title>
+  <meta name="description" content="Read AI and technology insights from Free AI Tools Hub. Explore practical guides, trends, and strategies for modern teams." />
+  <style>
+    :root {
+      --primary: #2563eb;
+      --dark: #0f172a;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1150px, 92%);
+      margin: 0 auto;
+      padding: 0 0 80px;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 4%;
+    }
+
+    .logo {
+      font-weight: 700;
+      color: var(--dark);
+      font-size: 1.2rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-weight: 600;
+      color: var(--muted);
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a.active,
+    .nav-links a:hover {
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    .hamburger span {
+      width: 24px;
+      height: 2px;
+      background: var(--dark);
+    }
+
+    main {
+      padding-top: 100px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 3vw, 2.7rem);
+      color: var(--dark);
+      margin-bottom: 12px;
+    }
+
+    .lead {
+      color: var(--muted);
+      max-width: 680px;
+    }
+
+    .blog-grid {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .blog-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 30px rgba(15, 23, 42, 0.12);
+    }
+
+    .blog-card h3 {
+      color: var(--dark);
+      font-size: 1.1rem;
+    }
+
+    .blog-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .blog-card a {
+      margin-top: auto;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .nav-links {
+        position: absolute;
+        top: 64px;
+        right: 4%;
+        background: #fff;
+        border-radius: 12px;
+        padding: 16px;
+        flex-direction: column;
+        gap: 12px;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        display: none;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <nav class="nav-inner">
+      <a class="logo" href="index.html">Free AI Tools Hub</a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="tools.html">AI Tools</a>
+        <a href="blog.html" class="active">Blog</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="fade-in">
+      <h1>AI &amp; Technology Blogs</h1>
+      <p class="lead">
+        Practical insights for modern teams using AI tools. Learn how to choose the right solutions, improve productivity,
+        and build trustworthy AI workflows.
+      </p>
+    </section>
+
+    <section class="blog-grid fade-in">
+      <article class="blog-card">
+        <h3>How to Build an AI Tool Stack for Small Teams</h3>
+        <p>
+          A simple roadmap for selecting AI writing, design, and automation tools without overwhelming your workflow.
+        </p>
+        <a href="blog-post.html">Read More →</a>
+      </article>
+      <article class="blog-card">
+        <h3>AI Content Quality Checklist for Marketing Leaders</h3>
+        <p>
+          Learn how to keep AI-generated content on-brand, accurate, and search friendly while scaling production.
+        </p>
+        <a href="blog-post.html">Read More →</a>
+      </article>
+      <article class="blog-card">
+        <h3>Responsible AI Adoption: What Teams Should Know</h3>
+        <p>
+          Understand privacy, data security, and governance essentials before rolling out new AI tools.
+        </p>
+        <a href="blog-post.html">Read More →</a>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    document.querySelectorAll(".fade-in").forEach((section) => observer.observe(section));
+
+    const hamburger = document.getElementById("hamburger");
+    const navLinks = document.getElementById("navLinks");
+
+    hamburger.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      hamburger.setAttribute("aria-expanded", isOpen);
+    });
+  </script>
+</body>
+</html>
